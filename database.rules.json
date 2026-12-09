@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "siteConfig": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === '5qzsjGgR1ubF7AwTm6aiQ8hn6bu1'"
+    },
+    ".read": false,
+    ".write": false
+  }
+}
