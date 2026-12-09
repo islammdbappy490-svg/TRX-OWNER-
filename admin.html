@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRX OWNER SHIHAB — Control Center</title>
+<style>
+:root{color-scheme:dark;--g:#00ff91;--gold:#f6c85f}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at top,#123d29,#04100a 58%,#020704);color:#effff5;font:15px Inter,Arial,sans-serif}
+.wrap{max-width:760px;margin:20px auto}.hero,.card{border:1px solid #1d8756;background:linear-gradient(145deg,#0c2418ee,#06140dee);border-radius:20px;box-shadow:0 16px 45px #0008,0 0 22px #00ff8812}
+.hero{padding:24px;margin-bottom:16px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{margin:8px 0;color:var(--g);font-size:clamp(23px,5vw,34px)}.credit{color:#b9d8c6;font-size:12px;letter-spacing:1px}
+.card{padding:22px;margin:14px 0}.card h2{margin:0 0 15px;color:var(--g);font-size:18px}
+label{display:block;margin:13px 0 7px;color:#c8f3d9;font-weight:650}
+input,textarea{width:100%;padding:13px 14px;border:1px solid #286d4b;border-radius:11px;background:#031009;color:#fff;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px #00ff8820}
+button{border:0;border-radius:11px;padding:13px 17px;margin:12px 8px 0 0;background:linear-gradient(110deg,#00ff91,#a4ef66);color:#04140b;font-weight:850;cursor:pointer}
+button.secondary{background:#1c3a2b;color:#eafff1;border:1px solid #397453}button:disabled{opacity:.55}
+.check{display:flex;align-items:center;gap:10px;margin:14px 0}.check input{width:auto;accent-color:#00ff91}
+.status{padding:12px;border-radius:10px;background:#102b1d;border:1px solid #28583e;white-space:pre-wrap;line-height:1.5;margin-top:15px}
+.hidden{display:none!important}.muted{color:#a9c9b5;font-size:13px;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:17px}.hero{padding:20px}}
+</style></head><body><main class="wrap">
+<header class="hero"><div class="eyebrow">SECURE CONTROL CENTER</div><h1>TRX OWNER SHIHAB</h1><div class="credit">DEVELOPER BY CT · OWNER BAPPY</div></header>
+<section class="card" id="loginBox"><h2>Admin Authentication</h2><p class="muted">Firebase Admin Email ও Password দিয়ে লগইন করুন।</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label>Password</label><input id="pass" type="password" autocomplete="current-password" placeholder="Firebase password">
+<button id="loginBtn">LOGIN TO DASHBOARD</button></section>
+<section id="controlBox" class="hidden">
+<div class="card"><h2>Website Settings</h2>
+<label>Website Title</label><input id="siteTitle" value="TRX OWNER SHIHAB">
+<label>Telegram Channel URL</label><input id="telegramUrl" value="https://t.me/shihab_1SR_AP">
+<label>Background Website URL (iframe)</label><input id="backgroundUrl" value="https://neoxclub5.com/register?inviteCode=62SLUCN&from=app">
+<label class="check"><input id="maintenanceMode" type="checkbox"> Maintenance Mode চালু</label>
+<label>Maintenance Message</label><textarea id="maintenanceMessage" rows="3" placeholder="ওয়েবসাইট সাময়িকভাবে বন্ধ আছে। পরে আবার চেষ্টা করুন।"></textarea>
+<label class="check"><input id="panelEnabled" type="checkbox" checked> VIP Panel দেখাবে</label>
+<button id="saveBtn">SAVE WEBSITE SETTINGS</button></div>
+<div class="card"><h2>VIP Password Security</h2><p class="muted">বর্তমান VIP Password যাচাই করে নতুন পাসওয়ার্ড সেট করুন। নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।</p>
+<label>Current VIP Password</label><input id="currentVip" type="password" autocomplete="current-password">
+<div class="grid"><div><label>New VIP Password</label><input id="newVip" type="password" autocomplete="new-password"></div>
+<div><label>Confirm New Password</label><input id="confirmVip" type="password" autocomplete="new-password"></div></div>
+<button id="changeVipBtn">CHANGE VIP PASSWORD</button></div>
+<div class="card"><button id="logoutBtn" class="secondary">LOGOUT</button></div>
+</section>
+<div id="status" class="status">Firebase connection অপেক্ষা করছে…</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const ADMIN_UID='OwzLVZk7kCgOCg9zlvAhNS2';
+const firebaseConfig={"apiKey":"AIzaSyB-FPxMCOxZZuRHpbe9iRjxe42eIMca2fY","authDomain":"trx-owner.firebaseapp.com","databaseURL":"https://trx-owner-default-rtdb.firebaseio.com","projectId":"trx-owner","storageBucket":"trx-owner.firebasestorage.app","messagingSenderId":"1084068418819","appId":"1:1084068418819:web:8ec3685758413394864536","measurementId":"G-NH3DH44M2B"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();
+const $=id=>document.getElementById(id),status=t=>$('status').textContent=t;
+$('loginBtn').onclick=async()=>{try{const c=await auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value);if(c.user.uid!==ADMIN_UID){await auth.signOut();status('❌ এই Admin অনুমোদিত নয়।');return;}status('লগইন সফল।');}catch(e){status('লগইন হয়নি: '+e.message);}};
+auth.onAuthStateChanged(async user=>{const ok=!!user&&user.uid===ADMIN_UID;$('loginBox').classList.toggle('hidden',ok);$('controlBox').classList.toggle('hidden',!ok);if(user&&!ok){status('Unauthorized Admin');await auth.signOut();return;}if(ok){$('who')?.remove();try{const s=await db.ref('siteConfig').once('value'),c=s.val()||{};$('siteTitle').value=c.siteTitle||'TRX OWNER SHIHAB';$('telegramUrl').value=c.telegramUrl||'https://t.me/shihab_1SR_AP';$('backgroundUrl').value=c.backgroundUrl||'https://neoxclub5.com/register?inviteCode=62SLUCN&from=app';$('maintenanceMessage').value=c.maintenanceMessage||'';$('maintenanceMode').checked=c.maintenanceMode===true;$('panelEnabled').checked=c.panelEnabled!==false;}catch(e){status('Settings load error: '+e.message);}}});
+$('saveBtn').onclick=async()=>{const u=auth.currentUser;if(!u||u.uid!==ADMIN_UID)return status('Admin login প্রয়োজন।');const telegramUrl=$('telegramUrl').value.trim(),backgroundUrl=$('backgroundUrl').value.trim();if(telegramUrl&&!/^https?:\/\/\S+$/i.test(telegramUrl))return status('Telegram URL সঠিক নয়।');if(!/^https?:\/\/\S+$/i.test(backgroundUrl))return status('Background URL সঠিক নয়।');try{await db.ref('siteConfig').update({siteTitle:$('siteTitle').value.trim()||'TRX OWNER SHIHAB',telegramUrl,backgroundUrl,maintenanceMode:$('maintenanceMode').checked,maintenanceMessage:$('maintenanceMessage').value.trim(),panelEnabled:$('panelEnabled').checked});status('✅ Settings Save হয়েছে। Website-এ Live update হবে।');}catch(e){status('Save হয়নি: '+e.message);}};
+$('changeVipBtn').onclick=async()=>{const u=auth.currentUser;if(!u||u.uid!==ADMIN_UID)return status('Admin login প্রয়োজন।');const currentPassword=$('currentVip').value,newPassword=$('newVip').value,confirmPassword=$('confirmVip').value;if(newPassword.length<8)return status('নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');if(newPassword!==confirmPassword)return status('নতুন পাসওয়ার্ড ও Confirm Password মিলছে না।');try{const token=await u.getIdToken(true),r=await fetch('/api/vip-password',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({currentPassword,newPassword})}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.message||'Password change failed');$('currentVip').value=$('newVip').value=$('confirmVip').value='';status('✅ VIP Password সফলভাবে পরিবর্তন হয়েছে।');}catch(e){status('❌ '+e.message);}};
+$('logoutBtn').onclick=()=>auth.signOut().then(()=>status('Logout হয়েছে।'));
+</script></body></html>

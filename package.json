@@ -1,0 +1,13 @@
+{
+  "name": "trx-owner-shihab-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "firebase-admin": "^13.0.2",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
