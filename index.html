@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TRX OWNER SHIHAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Russo+One&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00ff88;--lime:#a6ff00;--mint:#00ffd5;--gold:#ffe600;--dark:#03160b;--t:'Titan One',system-ui,sans-serif;--n:'Russo One',system-ui,sans-serif;--r:'Rajdhani',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#010804;font-family:var(--r)}
+#site-frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:1}
+#cod{position:fixed;z-index:999999;left:10px;top:12px;width:min(226px,calc(100vw - 16px));max-height:calc(100vh - 20px);overflow:hidden;touch-action:none;user-select:none;color:#fff;border:1.5px solid var(--green);border-radius:17px;background:radial-gradient(200px 130px at 0 0,#00ff8855,transparent 70%),radial-gradient(190px 130px at 100% 10%,#a6ff0044,transparent 70%),linear-gradient(180deg,#052112,#010603);box-shadow:0 12px 35px #000e,0 0 20px #00ff8870,inset 0 0 18px #00ff8820;animation:enter .6s ease both,borderGlow 3s infinite;cursor:grab}
+#cod:active{cursor:grabbing}
+@keyframes enter{from{transform:translateY(16px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes borderGlow{50%{border-color:var(--lime);box-shadow:0 0 25px #a6ff0070}}
+.streak{position:absolute;top:-25%;width:24px;height:160%;pointer-events:none;opacity:.5;background:linear-gradient(90deg,transparent,#00ff8877,transparent);transform:rotate(25deg) translateX(-150px);animation:streak 4s linear infinite;z-index:1}
+.streak.s2{animation-delay:2s;width:15px;background:linear-gradient(90deg,transparent,#a6ff0077,transparent)}
+@keyframes streak{to{transform:rotate(25deg) translateX(360px)}}
+.scanbar{position:absolute;left:0;right:0;height:2px;top:-5%;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,#00ff88,transparent);box-shadow:0 0 10px #00ff88;animation:scan 4.5s linear infinite}
+@keyframes scan{to{top:105%;opacity:0}}
+.in{position:relative;z-index:2;padding:7px}
+.btnm{position:absolute;right:6px;top:5px;z-index:10;padding:3px 8px;border-radius:6px;border:1px solid var(--green);background:#02351c;color:#fff;font:8px var(--n);cursor:pointer}
+.dot{position:absolute;left:8px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);z-index:5}
+.hdr{height:80px;position:relative;text-align:center;padding-top:15px}
+.tag{position:absolute;left:3px;top:5px;color:var(--lime);font:7px var(--t);transform:rotate(-6deg);text-shadow:0 0 8px var(--lime)}
+.crown{position:absolute;top:-3px;left:calc(50% - 11px);width:22px;filter:drop-shadow(0 0 7px var(--gold));animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(4deg)}}
+.brand{font:17px/1 var(--t);letter-spacing:.3px;background:linear-gradient(#fff,#caffdf 35%,#00ff88 75%,#00883b);color:transparent;background-clip:text;-webkit-background-clip:text;-webkit-text-stroke:.55px #003314;text-shadow:0 0 12px #00ff8880}
+.subbrand{font:italic 14px var(--t);background:linear-gradient(#fff,var(--gold),#ff9900);color:transparent;background-clip:text;-webkit-background-clip:text}
+.ribbon{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 12px;color:#eafff2;background:#052b17;border:1px solid var(--green);font:8px var(--n);clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}
+.ribbon b{color:var(--gold)}
+#lockScreen{position:absolute;inset:80px 0 0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;background:linear-gradient(#041c0ff7,#010a05fc);backdrop-filter:blur(8px)}
+.lock-ico{font-size:22px;color:var(--green);text-shadow:0 0 12px var(--green);animation:bob 2s infinite}
+.lock-title{font:10px var(--n);color:#baffd5;letter-spacing:1px}
+#password{width:90%;padding:8px;border-radius:8px;border:1.5px solid var(--green);background:#021209;color:#fff;text-align:center;font:700 12px var(--r);letter-spacing:1px;outline:0}
+#unlockBtn,.tg-btn{position:relative;overflow:hidden;border-radius:8px;padding:7px 8px;font:9px var(--n);letter-spacing:.4px;cursor:pointer}
+#unlockBtn{width:90%;border:1px solid #baffd5;background:linear-gradient(#00ff88,#009944);color:#011409;box-shadow:0 3px 12px #00ff8870}
+#unlockBtn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,#ffffff99,transparent);transform:skewX(-25deg);animation:shine 2.8s infinite}
+@keyframes shine{to{left:150%}}
+.lock-links{display:flex;width:90%;gap:5px}
+.tg-btn{flex:1;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(#12d66b,#007a33);border:1px solid #6effa8}
+#chanLockBtn{background:linear-gradient(#00c896,#005c45);border-color:#5cffd6}
+#lockMsg{height:11px;margin:0;color:#ff5872;font:700 9px var(--r)}
+.row{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:3px;margin-top:4px;align-items:stretch}
+.side{padding:1.2px;height:100%;clip-path:polygon(12% 0,88% 0,100% 7%,100% 93%,88% 100%,12% 100%,0 93%,0 7%)}
+.side.s{background:linear-gradient(135deg,#00ffd5,#00997a)}.side.b{background:linear-gradient(135deg,#a6ff00,#00b341)}
+.sin{height:100%;min-height:84px;padding:6px 2px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.s .sin{background:radial-gradient(circle at 50% 20%,#00ffd544,#021d18 78%)}.b .sin{background:radial-gradient(circle at 50% 20%,#a6ff0044,#072404 78%)}
+.cr{width:14px;margin-bottom:1px}.big-t{font:13px var(--t);background:linear-gradient(#fff,#7effea);color:transparent;background-clip:text;-webkit-background-clip:text}
+.b .big-t{background:linear-gradient(#fff,#c8ff66);color:transparent;background-clip:text;-webkit-background-clip:text}
+.rng{font:8px var(--n);color:#b3fff0}.b .rng{color:#dcff99}
+.pill{margin-top:auto;width:100%;display:flex;justify-content:center;align-items:center;gap:2px;font:700 7px var(--r);padding:3px 1px;border-radius:5px;border:1px solid;text-align:center}
+.s .pill{color:var(--mint);border-color:var(--mint);background:#00ffd522}.b .pill{color:var(--lime);border-color:var(--lime);background:#a6ff0022}
+.off .sin{opacity:.36;filter:saturate(.25)}.on{animation:pulseSide 1.35s infinite}.on .pill{box-shadow:0 0 10px currentColor}
+@keyframes pulseSide{50%{transform:scale(1.04)}}
+.cen{padding:1.2px;background:linear-gradient(var(--lime),var(--green))}
+.cin{height:100%;min-height:84px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;background:radial-gradient(circle at 50% 45%,#00ff8829,#021209 80%)}
+.lab{font:800 6px var(--r);letter-spacing:.4px;color:#99ffcc;white-space:nowrap}
+.dial{position:relative;width:48px;height:48px}.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.ring1{transform:rotate(-90deg)}.spin{animation:spin 4s linear infinite;transform-origin:center}.spin-rev{animation:spinRev 6s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinRev{to{transform:rotate(-360deg)}}
+#pg{stroke:var(--green);filter:drop-shadow(0 0 6px var(--green));transition:stroke-dashoffset .3s linear}
+.dial-center{position:absolute;inset:0;display:grid;place-items:center;font:13px var(--n);color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.next{display:flex;flex-direction:column;align-items:center;padding:2px 7px;border:1px solid var(--green);background:#021a0c}
+.next small{font:800 6px var(--r);color:#b3ffda}.next b{font:10px var(--n);color:var(--gold)}
+.recent{margin-top:5px;padding:4px 5px 5px;border:1px solid #00ff88cc;border-radius:9px;background:linear-gradient(#042212e0,#010e07f5);box-shadow:inset 0 0 12px #00ff8838}
+.rh{display:flex;justify-content:space-between;margin-bottom:4px;font:800 7px var(--r);letter-spacing:.8px;color:#99ffcc}
+.live-pill{font:6px var(--r);padding:1px 5px;border-radius:99px;background:#00ff8833;border:1px solid var(--green);color:var(--green)}
+.rb{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}.num{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;font:10px var(--n);background:#073c22;border:1px solid #00ff8877;color:#fff;text-shadow:0 0 5px var(--green)}
+.num:first-child{box-shadow:0 0 7px var(--green)}
+.ftr{margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 5px;border-radius:7px;background:#00ff881e;border:1px solid #00ff8877}
+.ftr a{text-decoration:none;font:800 7px var(--r)}.own{color:var(--gold);text-shadow:0 0 6px #ffe60066}.chn{color:#011409;background:linear-gradient(#00ff88,#00cc55);padding:3px 6px;border-radius:5px}
+.bub{display:none;position:relative;width:54px;height:54px;place-items:center;border-radius:50%;cursor:pointer}
+.bub svg{position:absolute;inset:1px;width:52px;height:52px;animation:spin 5s linear infinite}
+.bub img{width:40px;height:40px;object-fit:cover;border-radius:50%;position:relative;z-index:1;border:1.5px solid var(--green)}
+#cod.mini{width:58px;height:58px;border-radius:50%;overflow:visible}
+#cod.mini .in,#cod.mini .streak,#cod.mini .scanbar,#cod.mini .btnm,#cod.mini .dot{display:none}
+#cod.mini .bub{display:grid;margin:1px}
+#cod.mini #lockScreen{display:none}
+@media(max-height:520px){#cod{transform-origin:top left;scale:.88}}
+</style>
+</head>
+<body>
+<iframe id="site-frame" title="Game Site" referrerpolicy="no-referrer" src="https://dkwin15.com/#/register?invitationCode=42622104467"></iframe>
+<aside id="cod" aria-label="TRX OWNER SHIHAB panel">
+<div class="streak"></div><div class="streak s2"></div><div class="scanbar"></div>
+<button class="btnm" id="minBtn" type="button">HIDE</button><span class="dot"></span>
+<div class="bub" id="bubIcon" title="Open Panel"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="#00ff8844" stroke-width="3"/><circle cx="27" cy="27" r="24" fill="none" stroke="#00ff88" stroke-width="3" stroke-dasharray="28 14"/></svg><img src="https://i.postimg.cc/gkN84Vd6/IMG-20261116-132107-813.jpg" alt="TRX logo"></div>
+<div class="in">
+<header class="hdr"><div class="tag">VIP<br>ACCESS</div><div class="crown">👑</div><div class="brand">TRX OWNER<br>SHIHAB</div><div class="subbrand">WINGO 30S</div><div class="ribbon">PREMIUM <b>VIP PANEL</b></div></header>
+<div class="row">
+<div class="wrapS off" id="wrapS"><div class="side s"><div class="sin"><svg class="cr" viewBox="0 0 60 40"><path d="M4 34 L8 10 L20 22 L30 4 L40 22 L52 10 L56 34Z" fill="#00ffd5"/></svg><span class="big-t">SMALL</span><span class="rng">0 - 4</span><div class="pill" id="pillS">✖ WAIT</div></div></div></div>
+<div class="cen"><div class="cin"><span class="lab">LIVE SIGNAL</span><div class="dial"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#ffffff22" stroke-width="3"/><circle class="ring1" cx="30" cy="30" r="27" fill="none" stroke="#00ff88" stroke-width="3" stroke-dasharray="169.64" stroke-dashoffset="0" id="pg"/><circle class="spin" cx="30" cy="30" r="22" fill="none" stroke="#a6ff0088" stroke-width="1.5" stroke-dasharray="5 7"/></svg><div class="dial-center" id="signalValue">--</div></div><div class="next"><small>NEXT IN</small><b id="sec">30s</b></div><span class="lab" id="periodDisplay">PERIOD: --</span></div></div>
+<div class="wrapB on" id="wrapB"><div class="side b"><div class="sin"><svg class="cr" viewBox="0 0 60 40"><path d="M4 34 L8 10 L20 22 L30 4 L40 22 L52 10 L56 34Z" fill="#aaff00"/></svg><span class="big-t">BIG</span><span class="rng">5 - 9</span><div class="pill" id="pillB">✔ PREDICTED</div></div></div></div>
+</div>
+<div class="recent"><div class="rh"><span>▰ RECENT RESULTS</span><span class="live-pill">● DEMO</span></div><div class="rb" id="rb"></div></div>
+<div class="ftr"><a class="own" href="https://t.me/shihab_1SR_AP" target="_blank" rel="noopener">👑 TRX OWNER SHIHAB</a><a class="chn" href="https://t.me/shihab_1SR_AP" target="_blank" rel="noopener">JOIN CHANNEL</a></div>
+</div>
+<div id="lockScreen"><div class="lock-ico">♙</div><div class="lock-title">ENTER VIP PASSWORD</div><input id="password" type="password" placeholder="Enter VIP Password" autocomplete="off"><button id="unlockBtn" type="button">UNLOCK VIP PANEL</button><div class="lock-links"><a class="tg-btn" href="https://t.me/shihab_1SR_AP" target="_blank" rel="noopener">✈ TELEGRAM</a><a class="tg-btn" id="chanLockBtn" href="https://t.me/shihab_1SR_AP" target="_blank" rel="noopener">JOIN CHANNEL</a></div><p id="lockMsg"></p></div>
+</aside>
+<script>
+(()=>{
+'use strict';
+const PASS='TRX6677', panel=document.getElementById('cod'), lock=document.getElementById('lockScreen');
+const input=document.getElementById('password'), msg=document.getElementById('lockMsg');
+const unlock=()=>{if(input.value===PASS){lock.style.display='none';msg.textContent='';}else{msg.textContent='❌ WRONG PASSWORD';input.select();}};
+document.getElementById('unlockBtn').addEventListener('click',unlock);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+document.getElementById('minBtn').addEventListener('click',()=>panel.classList.add('mini'));
+document.getElementById('bubIcon').addEventListener('click',()=>panel.classList.remove('mini'));
+let drag=false,sx=0,sy=0,left=10,top=12;
+panel.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input')||panel.classList.contains('mini'))return;drag=true;const r=panel.getBoundingClientRect();sx=e.clientX-r.left;sy=e.clientY-r.top;panel.setPointerCapture(e.pointerId);});
+panel.addEventListener('pointermove',e=>{if(!drag)return;left=Math.max(0,Math.min(innerWidth-panel.offsetWidth,e.clientX-sx));top=Math.max(0,Math.min(innerHeight-panel.offsetHeight,e.clientY-sy));panel.style.left=left+'px';panel.style.top=top+'px';});
+panel.addEventListener('pointerup',()=>drag=false);panel.addEventListener('pointercancel',()=>drag=false);
+const nums=[6,4,4,7,8,5,4,0,7,0], rb=document.getElementById('rb');
+function render(){rb.innerHTML='';nums.slice(0,10).forEach(n=>{const el=document.createElement('span');el.className='num';el.textContent=n;rb.appendChild(el);});}
+function getPeriod(d){const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0'),day=String(d.getUTCDate()).padStart(2,'0');const mins=d.getUTCHours()*60+d.getUTCMinutes();return `${y}${m}${day}1000${String(mins*2+Math.floor(d.getUTCSeconds()/30)).padStart(4,'0')}`;}
+let last='';
+function update(){const now=new Date(),sec=now.getUTCSeconds()%30,remain=30-sec;document.getElementById('sec').textContent=remain+'s';document.getElementById('pg').style.strokeDashoffset=(169.64*(1-remain/30)).toFixed(2);const period=getPeriod(now);document.getElementById('periodDisplay').textContent='PERIOD: '+period;if(period!==last){last=period;const n=Math.floor(Math.random()*10),big=n>=5;document.getElementById('signalValue').textContent=n;document.getElementById('wrapB').className=big?'wrapB on':'wrapB off';document.getElementById('wrapS').className=big?'wrapS off':'wrapS on';document.getElementById('pillB').textContent=big?'✔ PREDICTED':'✖ WAIT';document.getElementById('pillS').textContent=big?'✖ WAIT':'✔ PREDICTED';nums.unshift(n);nums.length=10;render();}}
+render();update();setInterval(update,250);
+})();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(() => {
+  const firebaseConfig = {
+  "apiKey": "AIzaSyB-FPxMCOxZZuRHpbe9iRjxe42eIMca2fY",
+  "authDomain": "trx-owner.firebaseapp.com",
+  "databaseURL": "https://trx-owner-default-rtdb.firebaseio.com",
+  "projectId": "trx-owner",
+  "storageBucket": "trx-owner.firebasestorage.app",
+  "messagingSenderId": "1084068418819",
+  "appId": "1:1084068418819:web:8ec3685758413394864536",
+  "measurementId": "G-NH3DH44M2B"
+};
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const configRef = db.ref('siteConfig');
+  configRef.on('value', snap => {
+    const cfg = snap.val() || {};
+    if (cfg.siteTitle) {
+      document.title = cfg.siteTitle;
+      const brand = document.querySelector('.brand');
+      if (brand) brand.innerHTML = cfg.siteTitle.replace(/\\n/g, '<br>');
+    }
+    if (cfg.telegramUrl) {
+      document.querySelectorAll('a[href*="t.me/"]').forEach(a => a.href = cfg.telegramUrl);
+    }
+    if (cfg.backgroundUrl) {
+      const frame = document.getElementById('site-frame');
+      if (frame && frame.src !== cfg.backgroundUrl) frame.src = cfg.backgroundUrl;
+    }
+    const panel = document.getElementById('cod');
+    if (panel && cfg.panelEnabled === false) panel.style.display = 'none';
+    else if (panel) panel.style.display = '';
+    if (cfg.maintenanceMessage) {
+      let note = document.getElementById('firebaseMaintenance');
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'firebaseMaintenance';
+        note.style.cssText = 'position:fixed;z-index:2000000;left:8px;right:8px;bottom:8px;padding:10px;border:1px solid #00ff88;border-radius:10px;background:#03160b;color:#fff;text-align:center;font:700 13px Arial';
+        document.body.appendChild(note);
+      }
+      note.textContent = cfg.maintenanceMessage;
+      note.style.display = 'block';
+    } else {
+      const note = document.getElementById('firebaseMaintenance');
+      if (note) note.style.display = 'none';
+    }
+  }, err => console.error('Firebase settings read failed:', err));
+})();
+</script>
+
+</body></html>
